@@ -1,4 +1,4 @@
-namespace core;
+namespace pqc_ntt_core;
 
 import std;
 

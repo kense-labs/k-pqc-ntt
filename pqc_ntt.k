@@ -1,7 +1,7 @@
 namespace pqc_ntt;
 
 import std;
-import .internal.core;
+import .internal.pqc_ntt_core;
 
 struct NttResult {
     ok:       bool    = false,
@@ -18,15 +18,15 @@ fn ntt_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn forward(a: i64[16]) -> i64[16] {
-    return core::ntt_forward(a);
+    return pqc_ntt_core::ntt_forward(a);
 }
 
 fn inverse(a: i64[16]) -> i64[16] {
-    return core::ntt_inverse(a);
+    return pqc_ntt_core::ntt_inverse(a);
 }
 
 fn schoolbook(a: i64[16], b: i64[16]) -> i64[16] {
-    return core::schoolbook_negacyclic(a, b);
+    return pqc_ntt_core::schoolbook_negacyclic(a, b);
 }
 
 // mode 0 = NTT negacyclic multiply, mode 1 = INTT(NTT(a)) identity check
@@ -35,23 +35,23 @@ fn ntt_multiply(a: i64[16], b: i64[16], mode: i64) -> NttResult {
         return NttResult { ok: false, rc: 2, .. };
     }
     for i in 0..16 {
-        if a[i] < 0 || a[i] >= core::Q || b[i] < 0 || b[i] >= core::Q {
+        if a[i] < 0 || a[i] >= pqc_ntt_core::Q || b[i] < 0 || b[i] >= pqc_ntt_core::Q {
             return NttResult { ok: false, rc: 1, .. };
         }
     }
     if mode == 1 {
-        let rt = core::ntt_inverse(core::ntt_forward(a));
+        let rt = pqc_ntt_core::ntt_inverse(pqc_ntt_core::ntt_forward(a));
         var cs: i64 = 0;
         for i in 0..16 { cs = (cs * 31 + rt[i]) % 1000000007; }
         return NttResult { ok: true, rc: 0, product: rt, checksum: cs };
     }
-    let fa = core::ntt_forward(a);
-    let fb = core::ntt_forward(b);
+    let fa = pqc_ntt_core::ntt_forward(a);
+    let fb = pqc_ntt_core::ntt_forward(b);
     var fc: i64[16] = [0; 16];
     for i in 0..16 {
-        fc[i] = core::fqmul(fa[i], fb[i]);
+        fc[i] = pqc_ntt_core::fqmul(fa[i], fb[i]);
     }
-    let prod = core::ntt_inverse(fc);
+    let prod = pqc_ntt_core::ntt_inverse(fc);
     var cs: i64 = 0;
     for i in 0..16 { cs = (cs * 31 + prod[i]) % 1000000007; }
     return NttResult { ok: true, rc: 0, product: prod, checksum: cs };
