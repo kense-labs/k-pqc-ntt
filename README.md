@@ -1,6 +1,6 @@
 # k-pqc-ntt
 
-K2006 · 数论变换多项式环 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K2006 · 数论变换多项式环 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 数论变换多项式环：Z_3329[X]/(X^16+1) 上的 Cooley-Tukey 正向 NTT、Gentleman-Sande 逆向 INTT 与 Montgomery 约减，与教科书负循环卷积精确一致。
 
@@ -11,7 +11,7 @@ K2006 · 数论变换多项式环 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE)
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pqc_ntt;`：
 
 ```sh
-k add kense-labs/k-pqc-ntt --version "^0.1.0"
+k add kense-labs/k-pqc-ntt --version "^0.1.1"
 k lock
 k audit
 ```
