@@ -30,5 +30,7 @@ fn main() {
     assert(!bad_m.ok && bad_m.rc == 2);
     let res2 = pqc_ntt::ntt_multiply(a, b, 0);
     assert(res2.checksum == res.checksum);
+    assert(pqc_ntt::ntt_diagnostic(2) == "unsupported NTT operation mode");
+    assert(pqc_ntt::ntt_diagnostic(99) == "unknown ntt error");
     print("E2E OK");
 }
