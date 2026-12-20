@@ -1,0 +1,8 @@
+{
+  "scope": "数论变换多项式环：Z_3329[X]/(X^16+1) 上的 Cooley-Tukey 正向 NTT、Gentleman-Sande 逆向 INTT 与 Montgomery 约减，与教科书负循环卷积精确一致。",
+  "domain": "模式 (0=正常NTT乘/1=逆变换验证/2=非法模式) x 系数输入域 (0..3) x 越界系数标记 (0..1) x 偏移种子 (0..2) 共 72 组状态。",
+  "mutant": [
+    "        if a[i] < 0 || a[i] >= core::Q || b[i] < 0 || b[i] >= core::Q {",
+    "        if a[i] < 0 || a[i] > core::Q || b[i] < 0 || b[i] > core::Q {"
+  ]
+}
